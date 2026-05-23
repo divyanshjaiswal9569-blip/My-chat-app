@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Operation ACC 🎀</title>
+    <script src="https://cdn.talkjs.com/talk.js"></script>
+</head>
+<body>
+    <div id="talkjs-container" style="height: 100vh;">Loading...</div>
+
+    <script>
+        Talk.ready.then(function() {
+            var me = new Talk.User({ id: 'main_user', name: 'Main' });
+            var other = new Talk.User({ id: 'bbg_user', name: 'Bbg' });
+
+            var talkSession = new Talk.Session({
+                appId: 'taAUmfaX', 
+                me: me
+            });
+
+            var conversation = talkSession.getOrCreateConversation('acc_chat');
+            conversation.setParticipant(me);
+            conversation.setParticipant(other);
+
+            var inbox = talkSession.createInbox({ selected: conversation });
+            inbox.mount(document.getElementById('talkjs-container'));
+        }).catch(function(e) {
+            document.getElementById('talkjs-container').innerHTML = "Error: " + e;
+        });
+    </script>
+</body>
+</html>
